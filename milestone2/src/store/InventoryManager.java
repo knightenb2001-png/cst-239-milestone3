@@ -1,3 +1,4 @@
+
 package store;
 
 import java.util.ArrayList;
@@ -8,31 +9,38 @@ import java.util.List;
  */
 public class InventoryManager {
 
-    private List<SalableProduct> products = new ArrayList<>();
+    private ArrayList<SalableProduct> inventory;
 
-    public void addProduct(SalableProduct product) {
-        products.add(product);
+ // Constructor
+    public InventoryManager() {
+        inventory = new ArrayList<>();
     }
 
-    public void displayProducts() {
+    // Initialize inventory
+    public void initializeInventory(ArrayList<SalableProduct> products) {
+        inventory.addAll(products);
+    }
 
-        System.out.println("\nAvailable Products:");
+    // Remove product when purchased
+    public void removeProduct(SalableProduct product) {
+        inventory.remove(product);
+    }
 
-        for (int i = 0; i < products.size(); i++) {
-            System.out.print((i + 1) + ". ");
-            products.get(i).display();
+    // Add product when purchase cancelled
+    public void addProduct(SalableProduct product) {
+        inventory.add(product);
+    }
+
+    // Return full inventory
+    public ArrayList<SalableProduct> getInventory() {
+        return inventory;
+    }
+
+    // Display inventory
+    public void displayInventory() {
+        for (int i = 0; i < inventory.size(); i++) {
+            System.out.println(i + ": " + inventory.get(i));
         }
     }
 
-    public void purchaseProduct(int index, int qty) {
-
-        SalableProduct product = products.get(index);
-        product.purchase(qty);
     }
-
-    public void cancelPurchase(int index, int qty) {
-
-        SalableProduct product = products.get(index);
-        product.cancel(qty);
-    }
-}

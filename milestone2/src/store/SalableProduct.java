@@ -3,7 +3,7 @@ package store;
 /**
  * Base class representing a product that can be sold in the store.
  */
-public class SalableProduct {
+public class SalableProduct implements Comparable<SalableProduct> {
 
     protected String name;
     protected String description;
@@ -49,6 +49,24 @@ public class SalableProduct {
     }
 
     public void display() {
-        System.out.println(name + " | $" + price + " | Qty: " + quantity);
+        System.out.println(name + " | $" + price + " | Qty: " + quantity); 
     }
-}
+   
+        @Override
+        public int compareTo(SalableProduct other) {
+
+            int nameCompare = this.getName().compareToIgnoreCase(other.getName());
+
+            if (nameCompare != 0) {
+                return nameCompare;
+            }
+
+            return Double.compare(this.getPrice(), other.getPrice());
+        }
+            @Override
+            public String toString() {
+                return name + " | $" + price + " | Qty: " + quantity;
+            }
+ 
+         
+        }
